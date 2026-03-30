@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <h1>Student Dashboard</h1>
+    <div>
+      <span id="studentName" style="color:white; margin-right:16px;"></span>
+      <button class="btn btn-danger" onclick="logout()" style="padding:6px 16px;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('available')">Available Courses</button>
+      <button class="tab-btn" onclick="showTab('enrolled')">My Enrollments</button>
+    </div>
+
+    <!-- Available Courses -->
+    <div id="available-tab">
+      <div class="card">
+        <h2>Available Courses</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Course Name</th><th>Instructor</th>
+              <th>Credits</th><th>Seats</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="coursesTable">
+            <tr><td colspan="6" style="text-align:center; padding:24px;">Loading courses...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- My Enrollments -->
+    <div id="enrolled-tab" style="display:none;">
+      <div class="card">
+        <h2>My Enrolled Courses</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Course Name</th><th>Instructor</th>
+              <th>Credits</th><th>Enrolled On</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="enrolledTable">
+            <tr><td colspan="6" style="text-align:center; padding:24px;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
